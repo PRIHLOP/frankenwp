@@ -74,8 +74,8 @@ jobs:
         with:
           context: .
           tags: |
-            prihlop/frankenwp:latest-php8.2
-            prihlop/frankenwp:${{ steps.frankenphp.outputs.version }}-php8.2
+            prihlop/frankenwp:latest-php8.6
+            prihlop/frankenwp:${{ steps.frankenphp.outputs.version }}-php8.6
           push: true
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
@@ -96,8 +96,8 @@ jobs:
           context: .
           push: true
           tags: |
-            ${{ steps.meta.outputs.tags }}-php8.2
-            prihlop/frankenwp:${{ steps.frankenphp.outputs.version }}-php8.2
+            ${{ steps.meta.outputs.tags }}-php8.6
+            prihlop/frankenwp:${{ steps.frankenphp.outputs.version }}-php8.6
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
