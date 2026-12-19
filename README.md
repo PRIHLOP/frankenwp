@@ -38,7 +38,10 @@ so it advances only when that pin does (see
   unauthenticated RCE) and for the FrankenPHP advisories `GHSA-ccgp-ch9h-533f`,
   `GHSA-4gfw-9v29-gp9h`, `GHSA-fq24-r53r-xcx3` and `GHSA-6q3j-62j9-f9hh`. The build fails
   if the resolved base image is older than `1.13.2`.
-- `PHP_VERSION`: the PHP version of the base image. Defaults to `8.4`.
+- `PHP_VERSION`: the PHP version of the base image. Defaults to `8.5`.
+- `IMAGICK_VERSION`: the imagick source to build (a PECL version or a git commit).
+  Defaults to a commit that compiles on PHP 8.3-8.6, because imagick 3.8.1 no longer
+  builds on PHP 8.6 (`XtOffsetOf` was removed from the Zend API).
 - `WORDPRESS_VERSION`: the WordPress version of the base image. Defaults to `latest`.
 - `USER`: the unprivileged user the server runs as. Defaults to `www-data`.
 
