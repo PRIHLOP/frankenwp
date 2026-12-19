@@ -7,7 +7,9 @@ ARG PHP_VERSION=8.5
 # Override with --build-arg FRANKENPHP_VERSION=... , but never with a version
 # older than 1.13.2 - the build fails below if the base image is too old.
 ARG FRANKENPHP_VERSION=1.14.2
-ARG IMAGICK_VERSION=3.8.1
+# imagick 3.8.1 fails to compile on PHP 8.6 (XtOffsetOf was removed from the
+# Zend API); this commit builds on PHP 8.3-8.6.
+ARG IMAGICK_VERSION=55ed2e9fda264395636a2e27e51f31673f5566ab
 ARG USER=www-data
 
 
@@ -90,7 +92,16 @@ RUN set -eux; \
         zlib1g-dev; \
     rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*
 
+# Install PEAR/PECL from the installer bundled in the PHP source tarball
+# instead of letting install-php-extensions download it: PHP 8.6 images no
+# longer build --with-pear, and pear.php.net now serves an empty installer
+# file, so that download silently produces nothing. The installer is
+# idempotent on 8.3-8.5, where PEAR is already present.
 RUN set -eux; \
+    docker-php-source extract; \
+    php -n -dshort_open_tag=0 -dopen_basedir= -derror_reporting=1803 -dmemory_limit=-1 \
+        /usr/src/php/pear/install-pear-nozlib.phar -d /usr/local/lib/php -b /usr/local/bin; \
+    command -v pecl; \
     install-php-extensions \
         bcmath \
         exif \
