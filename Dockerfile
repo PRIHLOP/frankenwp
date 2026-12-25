@@ -6,7 +6,7 @@ ARG PHP_VERSION=8.5
 # GHSA-fq24-r53r-xcx3 and GHSA-6q3j-62j9-f9hh.
 # Override with --build-arg FRANKENPHP_VERSION=... , but never with a version
 # older than 1.13.2 - the build fails below if the base image is too old.
-ARG FRANKENPHP_VERSION=1.14.2
+ARG FRANKENPHP_VERSION=1.14.3
 # imagick 3.8.1 fails to compile on PHP 8.6 (XtOffsetOf was removed from the
 # Zend API); this commit builds on PHP 8.3-8.6.
 ARG IMAGICK_VERSION=55ed2e9fda264395636a2e27e51f31673f5566ab
